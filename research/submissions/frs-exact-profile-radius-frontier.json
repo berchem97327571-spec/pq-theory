@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact-profile capacity radius for folded RS MCA - radius 1-(k-1)/(n(s-2t+1))-3/(2t) at pinned budget (nt+3t^3)/|F| (formal)",
+  "claim": "Summit T5 (Reed-Solomon proximity gaps and correlated agreement bounds): for an admissibly folded Reed-Solomon code frsCode domain k s omega with omega a generator, s*n < |F|, 3 <= t, 4t^2 < s, k <= s*n and positive radius, the affine-line MCA error at radius 1-(k-1)/(n(s-2t+1))-3/(2t) is at most (n*t+3*t^3)/|F|, where n = |domain|. This is the same error budget as the pinned ArkLib@08dd9464 frs_mcaError_le bound, whose radius is only 1-rho-2/t with rho = k/(s*n): the pinned proof replaces the exact subspace-design profile value tau(2t) = (k-1)/(n(s-2t+1)) by rho+1/(2t) via sharpSubspaceProfile_two_mul_le_rate_add. Using the exact profile value gives a strictly larger radius, with gain over the pinned radius exceeding (1/(2t)+1/n)/(s-2t+1) (for example t=3, s=37, n=10, k=37: radius 0.3875 versus pinned 0.2333 at identical budget). The proof computes tau(2t) exactly, applies strong line decodability at the equality radius, and proves a new boosted-radius inequality delta*2t/(2t-1) <= t/(t+1)(1-s*rho/(s-t+1)) at the larger radius, which the pinned boosted_frs_radius_le_list_radius does not cover. The root statement is a single conjunct referencing only pinned ArkLib baseline declarations (mcaError, AffineLineGenerator, ReedSolomon.Folded.frsCode, ReedSolomon.Folded.Admissible), with no custom definitions, no candidate-defined instances, and no match or if-let.",
+  "novelty": "First exact-profile radius form of the pinned folded-RS capacity MCA bound: upstream frs_mcaError_le symmetrises the exact profile tau(2t) = (k-1)/(n(s-2t+1)) into rho+1/(2t) and thereby pays 2/t instead of 3/(2t) plus the profile gap in the radius. Keeping tau(2t) exact gives radius 1-(k-1)/(n(s-2t+1))-3/(2t) at the identical budget (nt+3t^3)/|F|, a quantified gain exceeding (1/(2t)+1/n)/(s-2t+1). The new content is the exact profile computation together with the boosted-radius list inequality at the larger radius, proved in the bundle; the pinned floor variant improves a budget term at the pinned radius, and merged hypothesis-weakening work changes the order condition on omega, neither of which moves the radius.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 CodingTheory.frs_mcaError_le: folded RS capacity MCA radius 1-rho-2/t, budget (nt+3t^3)/|F|, s>4t^2",
+      "relationship": "Pinned bound improved here in the radius only: its proof bounds the exact profile tau(2t)=(k-1)/(n(s-2t+1)) by rho+1/(2t). Keeping tau exact gives radius 1-(k-1)/(n(s-2t+1))-3/(2t) at the same budget, gain exceeding (1/(2t)+1/n)/(s-2t+1)."
+    },
+    {
+      "reference": "ArkLib@08dd9464 CodingTheory.frs_mcaError_le_floor_add_two: budget ((delta n+1)t+3t^3)/|F| at pinned radius 1-rho-2/t",
+      "relationship": "Improves the budget term nt to (delta n+1)t but keeps the pinned radius 1-rho-2/t. This result instead enlarges the radius itself to the exact-profile value 1-(k-1)/(n(s-2t+1))-3/(2t) at the original budget; different axis of improvement."
+    },
+    {
+      "reference": "pq-theory merged PR #3163: FRS subspace design, capacity lists and GG25 curve MCA need only ord(omega) >= k, not a generator",
+      "relationship": "Weakens the hypothesis on omega from generator to ord(omega) >= k for FRS capacity statements. This result keeps the generator hypothesis and instead improves the radius of the affine-line MCA bound by the exact profile value; different statement and mechanism."
+    },
+    {
+      "reference": "pq-theory merged PR #3729: exact floor-and-budget frontier for generic subspace-design MCA",
+      "relationship": "Optimises the budget for an abstract tau-subspace-design code at radius 1-tau(2t)-3/(2t), without evaluating tau for any concrete code. Here tau(2t) is computed exactly for the folded RS code as (k-1)/(n(s-2t+1)), yielding the concrete radius gain over pinned frs_mcaError_le plus the new boosted-radius inequality."
+    },
+    {
+      "reference": "pq-theory PR #3740 (credited): exact 1.5-Johnson MCA frontier; PR #3889 (in judging): near-capacity smooth RS epsCa frontier",
+      "relationship": "Johnson-regime affine-line MCA for plain RS and near-capacity epsCa lower bound for smooth RS respectively. This is a capacity-regime MCA upper bound for folded RS codes via the exact subspace-design profile; different code class, regime and mechanism."
+    }
+  ],
+  "research_direction": "Summit T5 folded RS capacity MCA exact-profile radius",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned ArkLib@08dd9464 CapacityBounds/Frs.lean and Frs/LineDecoding.lean: frs_mcaError_le routes through sharpSubspaceProfile_two_mul_le_rate_add, replacing exact tau(2t)=(k-1)/(n(s-2t+1)) by rho+1/(2t). Applying strongLineDecodable_two_mul_of_subspaceDesign at the exact radius and proving the boosted-radius inequality delta*2t/(2t-1) <= t/(t+1)(1-s rho/(s-t+1)) (numerator identity verified symbolically, slack > 0 for s>4t^2) gives the same budget at strictly larger radius. Prior-art check 2026-12-26: GitHub pq-theory search frs_mcaError 0, sharpSubspaceProfile 0, frsCode 8 with nearest merged #3163 (ord weakening) distinguished; scoreboard/playbooks no FRS radius card."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/frs-exact-profile-radius-frontier.json",
+    "reproduce": "Check Contribution.frs_mcaError_le_exact_profile_radius in the pinned Lean 4.36.0 environment with the policy v7 formal verifier. Verified locally against ArkLib@08dd9464 CapacityBounds.Frs module and its pinned dependency closure (lean --trust=0 exit 0), assembled form included; #print axioms gives exactly propext, Classical.choice, Quot.sound; no sorry, native_decide, bv_decide or decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFfaF44971C7e861f2642d7eDF5C670C88bf18342",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the profile symmetrisation loss in the pinned folded-RS capacity MCA bound, derived the exact-profile radius at identical budget, proved the boosted-radius list inequality at the larger radius, and formalised all parts in Lean."
+  },
+  "limitations": "Upper bound only, for admissibly folded Reed-Solomon codes with a generator omega, s*n < |F|, 3 <= t, 4t^2 < s, k <= s*n and positive exact-profile radius; it does not determine mcaError exactly, and the radius is exact for the pinned subspace-design pinning route, not claimed optimal for folded RS MCA itself."
+}
