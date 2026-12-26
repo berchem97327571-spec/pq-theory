@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CompPoly BF128Ghash reduce exact fiber: two 256-bit products reduce equally iff limb differences are the fold of the high-limb differences (formal)",
+  "claim": "FastBF128Ghash.reduce w0 w1 w2 w3 = FastBF128Ghash.reduce w0' w1' w2' w3' iff the low-limb difference w0^^^w0' equals the fold B^^^(B<<<1)^^^(B<<<2)^^^(B<<<7) and the high-limb difference w1^^^w1' equals (w3^^^w3') folded plus B>>>63^^^B>>>62^^^B>>>57, where B is the second-fold difference w2^^^w2'^^^((w3^^^w3')>>>63)^^^((w3^^^w3')>>>62)^^^((w3^^^w3')>>>57). Exact fiber of the pinned GF(2^128) reduction, 0 hypotheses.",
+  "novelty": "First pq-theory submission about CompPoly BF128Ghash (novelty_index compound external 0, GitHub BF128 search total 0). The exact fiber classifies all collisions of the 256-to-128 reduction kernel in closed form: equality after reduction iff both limb differences are exactly the fold expressions in the high-limb differences. Not a linearity restatement: the iff is the complete collision classification with the second-fold term B coupling w2 and w3 differences across both limbs.",
+  "prior_art": [
+    {
+      "reference": "closed pq-theory PR #2954 CompPoly BF64.Fast.Defs linearity/kernel/Frobenius laws",
+      "relationship": "Different field and kernel: GF(2^64) BF64 foldLo/foldHi linearity and kernel iff. This candidate is the GF(2^128) two-limb FastBF128Ghash.reduce fiber, where the second fold couples the w2/w3 differences into both output limbs; no BF128Ghash submission exists."
+    },
+    {
+      "reference": "closed pq-theory PR #2957 binary tower FastDefs GF(4)/GF(16) field axioms and FastBT128 bijection laws",
+      "relationship": "Tower-basis arithmetic rungs, not the polynomial-basis GHASH reduction kernel; no reduce fiber classification."
+    },
+    {
+      "reference": "pq-theory rs-affine-combiner-fixed-fiber and other RS fiber submissions",
+      "relationship": "Fibers of Reed-Solomon affine combiners over general fields, not the pinned CompPoly GF(2^128) word-level reduction kernel."
+    }
+  ],
+  "research_direction": "pq-theory T5: exact collision classification of the pinned CompPoly GF(2^128) reduction kernel underlying binary-field Reed-Solomon proximity arithmetic.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned CompPoly BF128Ghash Fast Defs reduce: two folds with X^128 = X^7+X^2+X+1; xor-linearity of shifts gives the exact fiber as two limb-difference equations with the coupled second-fold term."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-bf128ghash-reduce-fiber-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-bf128ghash-reduce-fiber-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x180016a26a881e18dD2596750D6C788690e901CB",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Single exact iff theorem over pinned CompPoly FastBF128Ghash.reduce classifying its full fiber; axioms propext/Quot.sound only."
+  },
+  "limitations": "Characterizes the pinned FastBF128Ghash.reduce definition only; no claim about GHASH security or Reed-Solomon proximity bounds."
+}
