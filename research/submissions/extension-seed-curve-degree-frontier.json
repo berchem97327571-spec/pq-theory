@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 extension-seed curve batching: one seed forces joint correlated agreement iff its degree exceeds the curve degree",
+  "claim": "On Summit T5 (Reed-Solomon proximity gaps and correlated agreement bounds, including folded Reed-Solomon and univariate-multiplicity mutual correlated agreement), ExtensionSeedCurveDegree.result proves the exact seed budget for power-curve batching with a seed sampled in an extension field. For fields F and K with an F-algebra structure on K, a curve degree d and a seed alpha in K, the following are equivalent: (i) 1, alpha, ..., alpha^d are linearly independent over F, i.e. the degree of alpha over F exceeds d; and (ii) for every evaluation domain in F, every dimension k and every family u of d+1 received words, the seed-curve word x |-> sum_i alpha^i u_i(x) lies in the ArkLib Reed-Solomon code over K on the embedded domain if and only if every row u_i lies in the Reed-Solomon code over F. In other words one extension-field seed of degree > d forces joint correlated agreement of the whole curve with zero bad seeds and no conjugate seeds, for arbitrary d and arbitrary extension, while any seed of degree <= d admits a dimension-1 code on the domain F itself where the seed word vanishes identically yet no joint fit exists. This sharpens credited #3148, which treats only d = 1 in a quadratic extension with an involutive conjugation and fixed field exactly F, and whose limitations state that higher-degree extensions need more conjugate seeds: the exact threshold is the degree of the single seed relative to d, with no conjugation or fixed-field hypothesis. Base-field curve batching by contrast pays the close-seed counts of credited #293 and #452; sampling the seed from F_{q^{d+1}} at degree > d removes that error term entirely, which is the seed budget consumed by FRI/GG25 curve batching and folded Reed-Solomon subspace-design soundness arguments that sample challenges in an extension field.",
+  "novelty": "Credited #3148 proves the d = 1 case in a quadratic extension: a single non-base seed forces joint agreement when conjugation is involutive with fixed field exactly F, and its limitations explicitly say higher-degree extensions need more conjugate seeds. That statement is corrected and completed here: for arbitrary curve degree d and arbitrary extension, one seed forces joint correlated agreement if and only if its degree over F exceeds d, with no conjugate seeds and no involution or fixed-field hypothesis; the d = 1 case drops all three extra hypotheses. The proof obstacle is different from #3148's conjugation-symmetry argument, which has no analogue for d >= 2: the forcing direction extracts each coordinate polynomial through an F-linear left inverse of the seed-coordinate map, and sharpness turns any linear relation among 1, alpha, ..., alpha^d into an explicit seed-agreeing but jointly unfittable family at dimension k = 1 on the domain F itself. Credited #293 and #452 count close base-field seeds for power curves and state no extension-seed forcing; open #3523 (scalar extension challenge density) and #3283 (subfield challenge cap) bound challenge densities and counts, not the single-seed iff threshold. Duplicate searches over credited and open pq-theory records (2026-12-25 corpus, credited 788/open 443) for extension seed and power batching found only #3148 with an extension seed, and GitHub search for extension seed curve returned no results.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3148",
+      "relationship": "Closest precedent: one seed forces joint agreement for d = 1 under involutive conjugation with fixed field exactly F; limitations state higher-degree extensions need more conjugate seeds. This result proves the arbitrary-d, arbitrary-extension iff threshold deg_F(alpha) > d with no conjugation hypotheses, correcting the conjugate-seed expectation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/293",
+      "relationship": "Count base-field seeds that agree without joint agreement, of order max(d(t+1), floor(n/t)); no extension-field seed is treated. Sampling one seed of degree > d makes the bad-seed count zero, removing this error term."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3523",
+      "relationship": "Bound densities/counts of extension and subfield challenges; neither states a single-seed forcing characterization or a degree threshold for curve batching."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon correlated agreement, extension-field seed budget for power-curve batching",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3148",
+        "title": "Quadratic-extension single-seed forcing for d = 1; higher-degree extensions said to need more conjugate seeds",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Stated gap this result settles: the exact single-seed threshold for arbitrary curve degree and arbitrary extension, with the conjugate-seed expectation corrected.",
+        "priority_evidence": "Limitations text of credited #3148 in the 2026-12-25 corpus snapshot (credited 788/open 443); extension-seed search over credited records returned only #3148."
+      },
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/tree/fc4f59e5",
+        "title": "Mathlib: LinearIndependent, Polynomial, algebraMap",
+        "authors": [
+          "Mathlib contributors"
+        ],
+        "relationship": "Pinned Mathlib vocabulary for linear independence of seed powers and polynomial agreement; Mathlib states no correlated-agreement seed budget.",
+        "priority_evidence": "Mathlib commit fc4f59e5 pinned in the live pq-theory open policy; duplicate search over credited/open pq-theory records on 2026-12-25 found no extension-seed degree threshold."
+      }
+    ],
+    "discovery_basis": "Credited #3148's limitation suggests higher-degree extensions need more conjugate seeds; checking the coordinate-extraction mechanism shows the real invariant is linear independence of 1, alpha, ..., alpha^d, so a single seed of degree > d suffices for every d and degree <= d is exactly where a relation gives a counterexample."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/extension-seed-curve-degree-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/extension-seed-curve-degree-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the exact extension-seed degree threshold for power-curve correlated agreement."
+  },
+  "limitations": "The evaluation domain lies in the base field F while the seed lies in the extension K, matching Reed-Solomon domains over F with extension-field challenges; domains inside K are not treated. The result is the exact forcing threshold for one seed: it does not count close seeds when the degree condition fails beyond the explicit k = 1 counterexample, does not treat several seeds jointly, and does not by itself prove a proximity-gap or list-decoding bound."
+}
