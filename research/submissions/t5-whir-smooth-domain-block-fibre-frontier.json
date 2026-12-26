@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: WHIR smooth coset domain block fibre exact frontier - empty or 2^min, saturation, value count, translates",
+  "claim": "For a smooth coset FFT domain omega of size 2^n over a field and the pinned ArkLib level-k block index map B = CosetFftDomainClass.blockIdx omega k (B x = {i | (omega i)^(2^k) = x}), with no hypothesis relating k and n: (1) every fibre B x is empty or has exactly 2^(min k n) elements; (2) for k <= n, (B x).card = 2^k iff B x is nonempty, and (B x).card <= 2^k, so the pinned upstream bound card_block_le is attained exactly on attained blocks; (3) for n <= k, (B x).card = 2^n iff B x is the whole index set, and every fibre is empty or the whole index set (saturation past the domain size); (4) every attained fibre B ((omega i)^(2^k)) has exactly 2^(min k n) elements; (5) the number of distinct level-k block values (omega i)^(2^k) is exactly 2^(n - min k n); (6) every attained block B ((omega i)^(2^k)) is the translate by i of the zero-index block B ((omega 0)^(2^k)). These are the exact block sizes and block count that WHIR block-distance and folding arguments over smooth domains consume; upstream ArkLib proves only card_block_le (an upper bound) and card_blockIdx, and a subdomain-restricted exact size for k <= n at points of the level-k subdomain, not the all-k empty-or-exact dichotomy, the k > n saturation, the distinct-value count, or the translate structure.",
+  "novelty": "First exact classification of the pinned ArkLib blockIdx fibres over a smooth coset FFT domain across the whole k range: the empty-or-2^(min k n) dichotomy with no k/n hypothesis, attainment of the upstream 2^k bound iff nonempty below the domain size, full saturation above it, the exact number 2^(n - min k n) of distinct block values, and every attained block a translate of the zero-index block. The root statement quantifies over the pinned upstream blockIdx map itself (bound as B by an equation hypothesis) with no self-defined names.",
+  "prior_art": [
+    {
+      "reference": "ArkLib CosetFftDomain Block.lean (pinned 08dd9464): block/blockIdx, card_block_le, card_blockIdx",
+      "relationship": "Upstream defines block/blockIdx and proves (block omega k x).card <= 2^k and card_blockIdx; it does not prove any exact fibre size, dichotomy, saturation, value count, or translate law, which are classified here for every x and every k."
+    },
+    {
+      "reference": "ArkLib CosetFftDomain Subdomain.lean (pinned 08dd9464): exact block size at subdomain points",
+      "relationship": "Proves an exact block size only for k <= n at points x of the level-k subdomain; the present frontier covers every x and every k, including empty fibres and the k > n saturation regime, plus the distinct-value count and translates, which the subdomain result does not state."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3149 (open, WHIR block-distance frontier)",
+      "relationship": "Concerns Hamming distance between blocks/words, not the cardinality dichotomy, saturation, distinct block-value count, or translate structure of blockIdx fibres; code search for blockIdx in pq-theory returns no credited artifact."
+    }
+  ],
+  "research_direction": "Summit T5 WHIR/RS proximity on smooth coset domains: exact blockIdx fibre frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Domain/CosetFftDomain/Block.lean",
+        "title": "ArkLib CosetFftDomain.Block: block, blockIdx, card_block_le, card_blockIdx (WHIR definition 4.16)",
+        "authors": [
+          "Ilia Vlasov",
+          "ArkLib Contributors"
+        ],
+        "relationship": "Defines the pinned block/blockIdx over coset FFT domains that the root statement classifies exactly; upstream proves only the card <= 2^k bound and card_blockIdx.",
+        "priority_evidence": "Pinned upstream definitions at ArkLib@08dd9464; the all-k empty-or-exact dichotomy, attainment criterion, saturation, distinct-value count, translate law, and their Lean formalization are contributed here."
+      }
+    ],
+    "discovery_basis": "Summit T5 ladder (WHIR/Reed-Solomon proximity on smooth coset FFT domains): rescanned research slugs (939 submissions; no smooth-domain block-fibre slug), bricks (blockIdx/CosetFftDomain count 0), code search (blockIdx total 0) and open+merged PR titles (only #3149 block-distance, a different quantity), then classified the uncovered pinned blockIdx fibre map directly over upstream declarations with no self-defined names in the statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-whir-smooth-domain-block-fibre-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-whir-smooth-domain-block-fibre-frontier.json --lean with the pinned Policy v7 tools; locally the same source checks under Lean with a faithful signature stub for the pinned ArkLib import (--trust=0, exit 0, axioms only propext, Classical.choice, Quot.sound; canonical 22814 bytes, leaf triviality 0/8)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCe7b1e13069F6Fab7a16719e7905b72b15f8115E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Rescanned research slugs, bricks/code index and open+merged PR titles, selected the uncovered pinned ArkLib blockIdx fibre map on Summit T5, derived its exact empty-or-2^(min k n) dichotomy, attainment and saturation regimes, distinct block-value count and translate law, wrote the Lean formalization directly over the pinned upstream declarations with no self-defined statement names, and verified it locally with --trust=0 and axioms only propext, Classical.choice, Quot.sound."
+  },
+  "limitations": "This classifies blockIdx fibre sizes, the distinct block-value count and translates on smooth coset domains only; it does not reprove WHIR block-distance bounds, folding soundness, or any proximity/list-decoding error bound."
+}
